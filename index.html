@@ -55,14 +55,32 @@ dialog::backdrop{background:#102d4366;backdrop-filter:blur(2px)}.panel-top{posit
 .fields{margin:22px 0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.field{margin:0;padding:14px 0;border-bottom:1px solid var(--line);min-width:0}.field.wide{grid-column:1/-1}.field dt{font-size:11px;color:var(--muted);margin-bottom:5px;font-weight:600}.field dd{margin:0;font-size:14px;overflow-wrap:anywhere}.field .copy{padding:4px 7px;margin:6px 0 0;border:1px solid var(--line);background:white;border-radius:5px;color:var(--blue);min-height:36px;font-size:11px}
 .molecule{padding:16px;border:1px solid var(--line);border-radius:10px;margin:20px 0;text-align:center}.molecule img{max-width:100%;width:210px;height:210px;object-fit:contain}.molecule figcaption{font-size:11px;color:var(--muted)}
 .toast{position:fixed;bottom:24px;right:24px;width:calc(min(510px,100%) - 48px);background:var(--ink);color:white;padding:12px 18px;border-radius:10px;font-size:13px;z-index:30;max-width:90%;box-shadow:0 4px 20px #0002}
-#printLabel{display:none}body.modal-open{overflow:hidden}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#printLabel,#printChecklist{display:none}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+#checklist .btn.primary{margin-top:16px}
+@media(max-width:700px){.hero-actions{justify-content:flex-start;margin-top:18px}.hero .hero-actions .btn{margin-top:0}}body.modal-open{overflow:hidden}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(min-width:1050px){.filters{position:sticky;top:12px;z-index:3}#results{scroll-margin-top:230px}}
 @media(max-width:900px){.wrap{padding:24px 20px 40px}.filter-grid{grid-template-columns:1fr 1fr}.search-field{grid-column:1/-1}.hero{align-items:flex-start}td,th{padding:14px 12px}th:nth-child(1){width:30%}th:nth-child(3){width:19%}th:nth-child(6){width:10%}}
 @media(max-width:700px){.wrap{padding:20px 16px 32px}.brand{margin-bottom:20px;gap:12px}.logo{width:180px}.brand-label{font-size:11px}.brand-label strong{font-size:32px}.hero{display:block;margin-bottom:20px}.hero .btn{margin-top:18px}.lede{font-size:14px}h1{font-size:30px}.filters{padding:16px}.filter-grid{gap:12px}.filter-bottom{gap:8px;align-items:flex-start}.sort{display:block;min-width:0;flex:1}.sort label{font-size:11px;margin-bottom:5px}.sort select{width:100%;max-width:220px}.clear{align-self:flex-end;padding:8px 0 8px 8px;white-space:nowrap}.results-heading{align-items:flex-start;flex-direction:column;gap:4px;margin-top:22px}
 .tablewrap{background:none;border:0;overflow:visible}table,tbody{display:block;width:100%}thead{display:none}tbody{display:grid;gap:12px}tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;background:white;border:1px solid var(--line);border-radius:12px;padding:16px;position:relative}td{display:block;padding:0;border:0;font-size:13px}td::before{content:attr(data-label);display:block;font-size:10px;color:var(--muted);font-weight:600;margin-bottom:5px}td.name-cell{grid-column:1/-1;padding-right:48px}td.name-cell::before,td.action-cell::before{display:none}.name-button{font-size:15px}.reagent-id{font-size:11px}.action-cell{position:absolute;right:12px;top:12px}.category-cell{grid-column:1/-1}.detail-button{width:40px;height:40px}.pagination{flex-wrap:wrap;justify-content:center}.pagination>span{width:100%;text-align:center}.page-buttons{width:100%}.page-buttons .btn{flex:1}footer{display:block;margin-top:28px}footer a{display:inline-block;margin-top:12px}.panel-top{padding:12px 18px}.panel-body{padding:22px 18px}.detail-name{font-size:22px}.barcode-box{padding:12px}.fields{column-gap:16px}}
 @media(max-width:360px){.filter-grid{grid-template-columns:1fr}.search-field{grid-column:auto}.brand-label{max-width:112px}.brand-label strong{font-size:26px}.logo{width:145px}.fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.barcode-actions .btn{flex:1}}
 @media(prefers-reduced-motion:no-preference){button,a{transition:background .15s,color .15s}}
-@media print{@page{margin:10mm}body{background:white}body>*:not(#printLabel){display:none!important}#printLabel{display:block!important;width:85mm;max-width:100%;padding:4mm;border:1px dashed #777;color:#000;break-inside:avoid;font:10pt Arial,sans-serif}#printLabel h2{font-size:12pt;margin:0 0 2mm;overflow-wrap:anywhere}#printLabel p{margin:1mm 0;font-size:9pt}#printLabel svg{display:block;width:100%;height:auto;max-width:100%;margin:2mm 0}#printLabel .label-brand{font-size:8pt;font-weight:bold;margin-bottom:2mm}}
+@media print{@page{margin:10mm}body{background:white}body[data-print]>*{display:none!important}
+body[data-print="label"] #printLabel{display:block!important;width:85mm;max-width:100%;padding:4mm;border:1px dashed #777;color:#000;break-inside:avoid;font:10pt Arial,sans-serif}#printLabel h2{font-size:12pt;margin:0 0 2mm;overflow-wrap:anywhere}#printLabel p{margin:1mm 0;font-size:9pt}#printLabel svg{display:block;width:100%;height:auto;max-width:100%;margin:2mm 0}#printLabel .label-brand{font-size:8pt;font-weight:bold;margin-bottom:2mm}
+body[data-print="checklist"] #printChecklist{display:block!important;color:#000;font:10pt/1.3 Arial,sans-serif}
+#printChecklist h2{margin:0 0 2mm;font-size:16pt}
+#printChecklist p{margin:0 0 3mm}
+#printChecklist table{display:table;width:100%;font:inherit}
+#printChecklist thead{display:table-header-group}
+#printChecklist tbody{display:table-row-group}
+#printChecklist tr{display:table-row;break-inside:avoid;page-break-inside:avoid}
+#printChecklist th,#printChecklist td{display:table-cell;border:1px solid #777;padding:2mm;color:#000;text-transform:none;letter-spacing:normal;font-size:9pt}
+#printChecklist td::before{display:none}
+#printChecklist th:nth-child(1){width:37%}
+#printChecklist th:nth-child(2),#printChecklist th:nth-child(3){width:15%}
+#printChecklist th:nth-child(4){width:12%}
+#printChecklist th:nth-child(5){width:21%}
+}
 </style>
 </head>
 <body>
@@ -74,7 +92,10 @@ dialog::backdrop{background:#102d4366;backdrop-filter:blur(2px)}.panel-top{posit
   </div>
   <header class="hero">
     <div><h1>Catálogo de reagentes</h1><p class="lede">Encontre o que você precisa no laboratório. Consulte a localização, os detalhes e o código de cada reagente.</p></div>
-    <button class="btn" id="refresh" type="button"><span aria-hidden="true">↻</span> Atualizar dados</button>
+    <div class="hero-actions">
+      <button class="btn primary" id="openChecklist" type="button" disabled>Lista de conferência</button>
+      <button class="btn" id="refresh" type="button"><span aria-hidden="true">↻</span> Atualizar dados</button>
+    </div>
   </header>
   <div class="notice" id="notice" role="status" hidden></div>
   <section class="filters" aria-label="Buscar e filtrar reagentes">
@@ -95,7 +116,17 @@ dialog::backdrop{background:#102d4366;backdrop-filter:blur(2px)}.panel-top{posit
   <noscript><p>Ative o JavaScript para consultar o catálogo, ou acesse a planilha pelo link acima.</p></noscript>
 </main>
 <dialog id="detail" aria-labelledby="detailName"><div class="panel-top"><p>DETALHES DO REAGENTE</p><button class="btn close" id="closeDetail" type="button" aria-label="Fechar detalhes">×</button></div><div class="panel-body" id="detailBody"></div><div class="toast" id="toast" role="status" aria-live="polite" hidden></div></dialog>
+<dialog id="checklist" aria-labelledby="checklistTitle">
+  <div class="panel-top"><h2 id="checklistTitle">Lista de conferência</h2><form method="dialog"><button class="btn close" type="submit" aria-label="Fechar lista de conferência">×</button></form></div>
+  <div class="panel-body">
+    <label for="checklistLocation">Local para conferência</label>
+    <select id="checklistLocation" aria-describedby="checklistCount"></select>
+    <p id="checklistCount" class="help" role="status"></p>
+    <button class="btn primary" id="printChecklistButton" type="button" disabled>Imprimir lista</button>
+  </div>
+</dialog>
 <section id="printLabel" aria-hidden="true"></section>
+<section id="printChecklist" aria-hidden="true"></section>
 <script>
 'use strict';
 // A equipe edita a aba publicada do Google Sheets. Não há banco pago ou login no site.
@@ -136,12 +167,49 @@ function parseCatalog(csv){
 }
 
 function rebuildSelects(){
-  for(const [select,key,label,formatter] of [[$('loc'),'source','Todas',sourceLabel],[$('cat'),'category','Todas',v=>v]]){
+  for(const [select,key,label,formatter] of [[$('loc'),'source','Todas',sourceLabel],[$('cat'),'category','Todas',v=>v],[$('checklistLocation'),'source','Selecione um local',sourceLabel]]){
     const previous = select.value;
     select.replaceChildren(new Option(label,''));
     [...new Set(data.map(r=>r[key]).filter(Boolean))].sort((a,b)=>compare(formatter(a),formatter(b))).forEach(value=>select.add(new Option(formatter(value),value)));
     if([...select.options].some(o=>o.value===previous)) select.value = previous;
   }
+  $('openChecklist').disabled=$('checklistLocation').options.length<2;
+  updateChecklist();
+}
+
+function checklistRecords(){
+  const location=$('checklistLocation').value;
+  return location ? data.filter(record=>record.source===location) : [];
+}
+
+function updateChecklist(){
+  const count=checklistRecords().length;
+  $('checklistCount').textContent=count
+    ? `${count.toLocaleString('pt-BR')} ${count===1?'registro':'registros'} do local. A lista inclui todas as páginas do catálogo para esse local.`
+    : 'Selecione um local para ver quantos registros serão impressos.';
+  $('printChecklistButton').disabled=count===0;
+}
+
+function printLocationChecklist(){
+  const records=checklistRecords();
+  if(!records.length) return;
+  records.sort((a,b)=>compare(a.name,b.name)||compare(a.position,b.position)||compare(a.id,b.id));
+  const location=sourceLabel($('checklistLocation').value);
+  const consultedAt=lastRead.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+  const rows=records.map(record=>`<tr>
+    <td>${esc(record.name)}</td><td>${display(record.id)}</td><td>${display(record.position)}</td>
+    <td>${display(record.quantity)}</td><td></td>
+  </tr>`).join('');
+  $('printChecklist').innerHTML=`<p><strong>LEQUIM · IQ-USP</strong></p>
+    <h2>Lista de conferência — ${esc(location)}</h2>
+    <p>${records.length.toLocaleString('pt-BR')} ${records.length===1?'registro':'registros'} · Dados consultados em ${esc(consultedAt)}</p>
+    <p>Responsável: ______________________________ &nbsp; Data da conferência: ____/____/________</p>
+    <table>
+      <thead><tr><th scope="col">Reagente</th><th scope="col">Reagent ID</th><th scope="col">Posição</th><th scope="col">Qtd. cadastrada</th><th scope="col">Conferência / observações</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  document.body.dataset.print='checklist';
+  window.print();
 }
 
 function setSync(text,state=''){
@@ -225,8 +293,17 @@ function barcodeXml(){return new XMLSerializer().serializeToString($('barcode'))
 function printBarcode(){
   const r=activeRecord;
   $('printLabel').innerHTML=`<p class="label-brand">LEQUIM · IQ-USP</p><h2>${esc(r.name)}</h2>${barcodeXml()}${r.cas?`<p>CAS: ${esc(r.cas)}</p>`:''}${r.source?`<p>${esc(sourceLabel(r.source))}${r.position?' · '+esc(r.position):''}</p>`:''}`;
+  document.body.dataset.print='label';
   window.print();
 }
+window.addEventListener('afterprint',()=>{delete document.body.dataset.print;});
+$('openChecklist').addEventListener('click',()=>{
+  if($('loc').value) $('checklistLocation').value=$('loc').value;
+  updateChecklist();
+  $('checklist').showModal();
+});
+$('checklistLocation').addEventListener('change',updateChecklist);
+$('printChecklistButton').addEventListener('click',printLocationChecklist);
 $('detailBody').addEventListener('click',event=>{
   const action=event.target.closest('[data-action]')?.dataset.action;if(!action||!activeRecord)return;
   if(action==='copy-id')copyText(activeRecord.id,'Reagent ID');if(action==='copy-cas')copyText(activeRecord.cas,'CAS');if(action==='print')printBarcode();
