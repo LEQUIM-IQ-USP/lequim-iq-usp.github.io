@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Consulte os reagentes do LEQUIM, Instituto de Química da USP. Busque por nome, CAS, fórmula ou Reagent ID.">
+<meta name="description" data-i18n-attr="content" content="Consulte os reagentes do LEQUIM, Instituto de Química da USP. Busque por nome, CAS, fórmula ou Reagent ID.">
 <meta name="theme-color" content="#075985">
-<title>LEQUIM · Catálogo de reagentes</title>
+<title data-i18n>LEQUIM · Catálogo de reagentes</title>
 <link rel="icon" href="data:,">
 <script defer src="./papaparse.min.js"></script>
 <script defer src="./JsBarcode.code128.min.js"></script>
@@ -81,48 +81,55 @@ body[data-print="checklist"] #printChecklist{display:block!important;color:#000;
 #printChecklist th:nth-child(4){width:12%}
 #printChecklist th:nth-child(5){width:21%}
 }
+.language-switch{display:inline-flex;gap:4px}
+.language-switch .btn{padding-inline:10px}
+.language-switch .btn[aria-pressed=true]{background:var(--soft);border-color:var(--blue)}
 </style>
 </head>
 <body>
-<a class="skip" href="#results">Ir para os reagentes</a>
+<a data-i18n class="skip" href="#results">Ir para os reagentes</a>
 <main class="wrap" id="main">
   <div class="brand">
-    <img class="logo" src="data:image/png;base64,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" alt="Instituto de Química — Universidade de São Paulo" width="446" height="200">
-    <div class="brand-label"><strong>LEQUIM</strong>Reagentário · IQ-USP</div>
+    <img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAb4AAADICAMAAACgX3SzAAAAwFBMVEUPW6dPk9BPk88BT6QBT6NPkc0BTqECfPxQk9B/f/9UqKoAU1pWarAAKHo5oNo/qb8AKqoAM8z///8AAAACTJtPkc4CUqgAS5gAAP8AVKkAS5oCS5oAf38BS5sCS5oBS5sBS5oAP38CTqAAAH8A//8AP79Qi89LkcsAVJV/f38AOJkASKQAZplVqv8AVX8CUqcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACt4vCyAAAAMHRSTlMhnV2fzSpnAtECAwQFBgcIBgUBAPn8/hYBBDBuAs9OsJAE/AIBBBUbDgIHEAUDBnNf4YgwAAAYzklEQVR42u2dCXfTuraAAy0tUM697z0ZS7LlOYbghJ7//+/eHiRPsZu2HJqEs7VYJVE0fxq2tqaNeqlplI6iMlFWiTm72bwOX1ynwu968QFA4XfN+KIoUU7K72rxxaWqpPyuFl+dSeO75s4z0spIAQo+MYJP8Ak+wSdG8IkRfIJP8Ak+MYJPjOATfIJP8IkRfGIEn+ATI/jECD7BJ/gEnxjBJ0bwCT7BJ/jECD4xgk/wCT7BJ0bwiRF8gk+M4BMj+ASf4BN8YgSfmN+KT24GuWZ8dS4X81wxvjiVi12uGV8hre+ax76ok/K7Jnyfpvjq3Ejzuxp8nz7NWp/0nteD78dPpT58m3aekTYydbgGfFuE9+7rd7Ud45NLBa8C33ZD8L7O8eHMXbrPC8eH8L4jvK9fv83w1Zm1oji7ZHwGXHxjeMf4sPuU2cPl4jMw5n17//XrGj5UvQi/S8U3hbeEDzWfrfSfl4iP4H38+jS+qE6VyC+Xh++zUvdTeMv4YPzTysr876Lwfd6q7RzeCr4ozhIlAC8I35cfSh3DW8MX1VGBAGUIvAh8qNxcgjfHF48aIL5qJAAvAN8nGPTev5tiW573FTOAWqlKAJ4V34+fXj82hvf9+yI+nSwAlBZ4PnxuER7YLeNTKinqCcBUyyziXPi2S/A+gCCzXWl9DkjlRVwLwPPjW4P3c/tDreBT5h6mC3k2AZilnQB8a3yjZYUpPJhCPIGPx7o5wFwAvik+0kwvwPtM+yOexEegurtsNATWABDCFIBvgw/hfX8/g/c+wDuJjwDu0mOATgC+Ab75sgKYj+/7nUnPwUcAdRpNABYIUDRpvxkfwPsyU7EgvP/7PJoLnsancNPLFGBcF6IK/f2tzx3B+6zM58lU/jn4lEGA5XQejwDF/E58R/C4O305vjWA5t+hhjHNOfK5mQ56778fwXs+PpY2kxnAY1fVZHehXVqsr163AdG0M2nJtk+6b9rmWeGecueHiGoYKaxFHyeEt6o37XN0je64pDZH8I7DeT4+D3CiCt398Yc4MX9W672aznbtywQ3+4ut7903+LpU1C/BxzVuDHCGz6hdWdrebqvSm/kxTwNdcPmKo7tOJTfpOKylwEfmXuU3Ofw9HS66c+v0HvICc5qVSW+V3Gn4P8nXc7HFXPbmrjt11tUtZWYz1kz/3C56fBm+ALBew6fHPp3K4ny2V3vm5AX1N5keu8DAn9hI3Ko0TlV7MtyK3K1151AeWRxHWZGBsF22ONQ3qozrukySuljfhg6VLR6Z2/wEv0oV8dGB2IDvwyq8l+NjgPlq6xvbOUrUb8NX/HZ8xuyyuEgwkh1MnAroMa3K4xxFABj41wU3wBdFiTeodjxxWLmCOrGK7/sqvNfgU6pzu5fjc9ax/SFNDwuBO2vd0agDf+/ZH2D/O/RWDmWHEb7GhrD9EA0hjfG55e3i5G6M78gd/lhYr6HI6cgxdMopfNF5OpSQcZP4A77haxlHexMyaU7gcywZjfCpfxZfg4l7Ab5tGLuH0jHNKKvDL9ZXevjUjKS+San6TPb4fJ31eQ7KoH2Pz47lx1EJs4Xu8S24MyYLpWrQYeYTO0p4L4HaZo5PuwcHxnbqkYMJKTUhkyGWEb6qFxJ/Iz79wtZnVLdJEq3WAoWS2CfJXo2HiP0e8wPWyW7sD1zYZANBOcYHv+wSsgg69v0GuzvH+MASot7s1Gz08UF7d9WiO6P20AX6c3LOJTxR8j73Q4QY/zTthK8bty3esO5zs9r6IES34dxdCj6Vw8gNI0dMGy6c2hUFWJWcWxDRbguo8XlWx3GdwRAPYWQlrRTTX/aHJBPwc6+CUxDUCJ//TkogQ0MkeYGQCJ8hbR//7KZD6dhdtegOx+k6cYfgp4R0QFNJOUKWn0NAuJ3LruBrmxIyY12axX1udFaElKS3iWJ8mIqMUoGyzoXgg/Ip4yJNYbzP9g79Vpsw48fRpUQn6KCo6VChrjNoWTF8TuM6+POii0W5j+1yxNfhuILfMxIlAGYd89c0Byz/04DsEZUpFEo95nc/c9c1u2LBHUq3JRbxMGd3piSH4DOD8ewBA8o4/onHaesrII5HjqHPTTZuePTngHIuuikw8/Zi8GVRTuMMFJZCJ7rvVVn8z7HQcCqFYwQ4KKC2Jtpg3Sd/mHsveaa0bxjsbiL0CV75u6EKrpK6zrml1OjpL4iowEka+It2/YD7MHf3iO523t0gUaKYCXMEy6oWU1WQZohQ94nSGFCqvMekP49M+Pa2smCqRyiuOPdSUJ+b6Bhf22U+FQmKSReDD2tWVWnMuuKJQw4sHM+PMkO5AwcH/LajwKlIciCiqwqralQRPnSaqMeq6tRfWQ31nWIgN9BmG0vVvKsq6DShBqdEdwcWLRbScFzYLbnTaDF1h9PpGvr0IsXhCDtHrm4aM4PtxzqskRYCcuCxUG5R8gRgGbrsPRbL+LBuVqrF3OE4ezmtjySppgFvlvHRnyC2I8sOK2pHHnZ4L8IBvhDjyjbOFsWec01OafICHwlftoNKXnUthZjUkSbBzjqNFRjDazDozmpMWV+4NbSNZXc7TKMZ9YIljkaAMNckI2YwAGCTgggzQ7WP9r86tx/dJEb4cm+4Y9VZdkCPtk3qbKX1IWGa6zxiLboYfKE+B3I7RbIYyHsui/acfjbY4CzKCxbH7qhOrZfueOzDAE01iBXKPnZ+ao7kRlFxA9uN2gAOlff9dG7qbj9zZ8cS6m6TFiitRKS0s7sqJDWzPhuDeFmN8PVKl5rkIatt73EZH3D1s0LbQL24HNHFz5/tgA+7HuOZoPzgDQwQ6GDvZTIQDcscZ7xd7zTUcNMrzZxO8rSg9Y95aUIhhZDzQYUwLun2yF050hTZtuFpnU5QJPTicms5wsyOdF0VVb0xvtSbPAmTCrvJ0xI9LuPLe70S6abOg08/B58fQzjpJIgHkynqlYI6GbVTqC4+8NiXRdYXBU/bW1rDAjdRGUV6pLtgrcu4DcQTtEOpL7mbKNsMdODoMsUhuguTmaxEAEN1sqPSn2tdUKQxU49L+LBP6GPO6jPgI0DNaXwdpdUeSLzO6rQ3f+eIL6yroXaqRHVxrgK+/QSfb6CoEcBgj7DU2SjoxKesOsa86A6rT6Dj2oaEE/gDE4Uc5vc7TGbxBL6u7Vo0NOtA0QamKjlM93W92voGfPYs+LpoPHKQtLXS+gASdogo7ROHwfT4uNriKj+O/X7s64M3GHgS1X7cpLAhKjPrPNfU1M9yB+OiCQXa3uOgBSKhjxD8uGEshpl/Ous8u4magCUtTPdUdOEOuO883Rk7zyCR+7mx29BZiSV8hqGVvgdNOxTaK/uIi3q7kLMUtTQ0ZaYi5rrve0DnSHShIqusQwkSgh0agDMo0ndgeXjEoB/tsKJWHbnTWaSX3JWj2zUqh/hI/QURVg4o2JEMZCf6+Tk+riWP4LF1CU+f/AhhqizgAwFqz9syKgMpfHt8Fet1UZQ2zlJvo9fwQcszEckvWCy0Y4ElOd/6aHgkjVXXYbfiJw7eqaZ5MpH/K3zVODPR1BoeeeZL4SGnB0v9guv7+JrdHUbuNLnbR5P+MMLD4ZgdmtWUWMyHLmiwK2hJMBhXNJHZ1EOhLbQ+gHtoyWMJMo9BIQG13J3vQKgHLXwqGowrfXt8ynSsZmIJua6TNXxQHlmU8+zhQNoYXAKA0tgFfLRaA5HdG56ck9alGpzSvU/kxNLXOqKlmYJ/fsgiVtVAEoxz/IvtC/PYHXZtc3eNzVC89CatfXM3WO4QYRYibABwVdBA8ETrKyE8PHXAHmkRAiPM6h7fkAqoG7sz4MN0x0W+R+V6iQVj2xV8QKdmOYdUXXh46UBLagGfgRqKNyNAUCXqRBAfNJY6TiF0C82wpLEvpmNP0NdAeWinM/aS3EYpNTzwmhs/fPZKM0Pu9ivuNhPdF0z3cJFA56SIRGrpI257hQjrOw2VMKYdkwlpVoxabX2AJqX9sjHIyHe4nkWDqL6JetEFUxHltK0da90Z8GHCb1GOh0od11gu7UgeJnx7Drwh0FRfLep9owzlamyN+zoKQWV+owLqNVlJxU7B6laXJBfBV3RRdCjZqeAFso9N+38fTBmzg4nKupm561bcOcQSsoPT9gcUdTlCFCVLUuTWGBBqK5vxZonphbYkeXqPVBEO8Bf8QYtOud/MYT7ZO8Ll+XPgU/eqQlkfyuYO1WJYUr0kbtO0xT9+CSYPPzzgQglvB3K4aJL28cDsGELKK0C8o9V277S4qyBcjbUaI8NN+zr/G0WHR/ICTTJEyw5SPVkwcuovcncX3Jk1d2BfhOwYr0WjCE2H6YcGBZNTTON0MRMyUc0KLb8BjzfgUePchOaBkGVOAJWFGafCnqX1hdXz9kX749Dh9p7gHwVVjVa2vdP7YTOFm0XTKP+7G4Vhp0H07uxpd9wfdlaNf67mezqqyfL56pI0dULznQNuXhAhrvPgw+Ux0/+lGa+b7NCtBpVU/0NTNShDu9k+Xrax1XibrkGnqMrina0Of7wntQgHh15QjWx86OTbHd+r8Fx3frHPVs2gTKA/xkfYW0z3Sh1tf5p7tPecGcpH2NBMCeBUnAufmH/ECL5TBqYURvCNuyTc0//CMmyr9p+9d9m1z0mEHXXGT+T1RCBt1bp/Y+vDNepmbrN29Y9BhdY/ixh1LjY5Or2gFjab7v4drc+orizL6VmE08WY3JSvOvawHmJ+czIRFuY3OCHgSYZZdZXfZtnt6lkKPJtQPussxXXg07ik9bwnIPK7/C5hlSfMVfc4EWKbpTag7/I8f2anjAsF9YlEWK9dwGNuOB9fzm2DWylwCu1Wg4FJ+3iV7urxPfMFD0MZT1VFemHW9nqbxUYQED8LXxmfSATqeWq+L5HfHFneu05arChRD+vhFHH0B+Nr7HjzuOn37xOsyOOD/inr0KaO1vAl9SRNRwci+t7M3psZvoUTDkgP2dWkflutcbRbI0pGG89svzHe+S3WxW12m4bO001yy8lsrhKfAePPEYRLYEIpkHiCxwcAlukQ8eHxQDa1t0HfIUj8VBkq7j3b+vXR6akCtqHftRnw+bin99AYo/0VQ1rpTYlB8+q76eOlT9id3xE9srdBLzI+sFHZgw1HS0bZG31/9U2M5259dByBzht4Gc4mm0QHaZxb39ggvnw5Smp9+1B+LkmSzeFIYqSTEhvaxuYTgf82FKeb966o5fYLQTE+WtGdKuRGVZvNpqI6CWHuZuMlXmCUUG77cywaUolnIVRzZfiULqBD3CU36IgOJ6L0QYJelJUdnnvwX6DnSbDzDDYZ2pTUI1na/5/dlvidf8s0bqIv+Rtesz2TOG/xhxsd8Fmlb8jtzfQkrPZZRGQOl0ap+akkw0TjDo0NfsKTB5QQTCGkIr2FoTLDPb0ZjpkoLLtRUpMbL8h2iMurtn06rw4fCXR8ihpFt7bBhRXeE4aLdylflFaj2JaDxBKNbNJeHqjoU6GyXkbcK1oxikK4dipncHxZUUd8ICK4jUdLqX4kHVaxGv8V13bp7AXgqyEdCfcQeFIG/svKmK8kyn1KIRum9S7aIaoaV7ccbc/GeGu02LzqNa+z4vM3KpNgkNmW+quoKAp2kMfDUx80rk1sBnzcjor+MD0dKqBQa35n4mEsZ3CUJFNS60O3tU/HwK8il/0eI0wsOMscn1okfAm/4aSwHiA+5hWFyuCzRdusSNzSXhbi3zLdcG8P+c1e/5jeufHVRZ7k4TUr/yoELtJCxbYbTWOfTjSD6/aJJtEFbeb49J5KJ9H7Q0stMde7HMs82vWyhk9TrnUe3h+kAIsE1/3Hb2Hz0Dfe0U7VQy/gC62PWJQJH+qvszxJ6f+KvJL8nGFqIPKUuZI9dMSqobh26vrwQfYUZx2PkbB4p3A8KW7yseiSc+GNRJc5PsOV2XrH/jjS5IVkblKjXwqSSWretFbGowftKsbVp716Fj7awtNRrvde3sFEM75RskrsgauG86Jpk0T03BnrReHDTsXafdTjgwqc70Nf1xC+5rEN+CxlGWyqI3x7R/VfO+0tDsZYPy7a8QS6UI/GHPxH+g/3RVvG0aklfO6Z+KLEHkLI9lBxgnp83t5YSzeCdGq/31O/rss4etVdDOfHx3Mp36YoGzCSZ2X+QJLoMG0PGfTTdnuEr5+2W/aFW2erhhqXUxM1AP7S+nnfzkuraPDjZrR9s+88nSd/Gh/9QCnDBV7v1uPreMo61TjQgYasjq4an+8SK0uXaaBkhtecNK/DpwbNjPc3dEs+Ht+P8lGX/ugCyDD9/uyx6AIcKir8ZdFljG/X41NH+DTLUaQo6LpO8ySGjm5EfwQ+6BIT3BxEBEkR9Yv4Ki/yTPClR/ii0PqyOun1Jn6mUNFJv0L1E4ce3+b1+HxB4OwCupqiLP8IfGz2SYq9CZ2xPIWvadUwvnl8w7BIZwqCZBLERxZP2gCdYrZd23YzuX3nxeHO4dGiop+2+yxZ89LWx51nQ9ut8ZTLjngWqHLJ4z8BX4LrYjjYaJwpZWEUc7qa4svRxkODUs/qMT5LzRGYVW11GHj1A1qdWde1wZd3YHFDRJLnuVGTiV+NZ9QTdFrjl4MXcBKnO5YrX4DPp/hAR5+hw6x8z6A6++v4vr3dtTwr+FJe8VG4pZObRhWKRk3xlV7Op9KjjdiEj2W/YbowzEjsTJXihXo+EOE94fLQaO5sDM4IAVmaHDRrtuheh42fsyn6+UX4aOKAfUzFGp+hZyh+Gd9/tv/9R/FVdvfi1me5N9ntci7/g6IiKm7SCT60ybnyRyWMlXU0an1RUWgujiLPS4rJTC7xIE0B3wCINQSn+DVMVthmdHDtgcMbHokBJI9KHTgBdMvHCzvPiryUOV3aXiecp1Rr1hj8Gr7J3eO/jK956kq69bEvDYou1hYeuIlFpPNk/bHXjZEkULPQWGcUXItHgvz9rzaLWZ7kcCZXqdTsySvN6PRQ77ac6kfz8QM/UXSbqMZPKHpxMQnd72l8to+KuwA8pxT5TLDD5vX4Jjf//yI+upL1JjqxWYL/Z3wRraFbumID70OKUafbGLOnGxsIH+miQWBgm5TU0ti7xWXK2x7INzrb0eDJP+KNLdOLqPD+ALznPuUdG+G8BTazdKp2tPRCEzdBclHnxrp9weWfJZh8an01q6xjr8v2eyP4wsdaq5FF5qPCkx3YXXgNfclB2V/ANzya8ov4cKo0vhD5aKeZ5vPN9L/ft5Le4ZZ+53DigDJ8GU4D6LwssKtM7sAx3/aRsk2Lqy9Zhr/9ndLRBoO+i6LcYTnkZQhnosi/xyMRWVbc2eALX/GhOI/vOsVN6LSikxXpjiYaBiScjpJ4pxWKjxr341BuKIWPvEEHLRrOYHCBZyRCVEWZ+AtrMAcFRJzeDcetX4vPA3S/hO/4OvKXbBSk+rc1YZPeUviTXXxbpSZnfYYdF/jjVh2fKiAtipnbcJxHtd/xNcesxMtHV+pM433RxsNRVG414tfhC29OvR6fPb5L3h5v023b1vr//R0lrd/P2dAFDaayw95NiwcIDB7fn9j4kwvQBw0bbuGTtf4cMp3erexC/XLk1QzbdGknQ1Mt8fCHMOA/6Ot8fqt7PviAyVf9JtwhhcOuXG812qZLUbkQlT+s4CioVy23b5YfDXsdPrvwFEfurvyIQ9jbcpEv+mwWXn3DK8m3L8dH8G6PXjL6Y8wlvgu6wadqFwGal+EjePIM1du3vqW3ht9/Gz3H8bwnqB7mr/jdNfII3BvgW37p+/2XHuDpB+CahTc05RHUt8IHE/btEcCPPcAT+BYeQI3kAdQ3xUcAPx8BdGr7+QQ+//ywvB99XnzU0j4vvOT34/MT+PyDKUevt1dyIPqt8RHA/y68o/nl09rD3+38vSmAtxN4Z8LHTxAvvGL7YaX1qc0cXiLwzofPP0N8pIhZaX3zp/oQnhV4Z8S38oL7Ir6Fl05tI0V6XnwMcK6IWcJ3DE/eGb4AfADwJwP8+CS+AV6MW9oF3qXgg+kcAvz49Tn4vHJT4F0QPpjv/VRf3p3GJ5rpy8QHk3ij3p/Ax/BEM32J+JT5z4zfHF+c4fYOgXeZ+GD4m/KbSZ6yrHDh+NR/1LsVfKKZvgJ825+bj0v4GF4lBXjZ+NTnXuE5wseaadGPXT4+cPFuhi+hNSGBdxX4Pm0/TPDhTUAC72rwqS9D8wvHyEQzfT34fm7fz/CJfuyK8Jl+r8SThzjFXCa+Ue8p+K4Q36ZXvQi+K8T3U/BdM75Pk61KYq4M3w/Bd934vgs+wSdG8IkRfIJPjOATI/gEn+ATfGIEnxjBJ/gEn+ATI/jECD7BJ/gEnxjBJ0bwCT4xgk+M4BN8gk/wiRF8YgSf4BN8gk+M4BMj+ASf4BN8YgSfmJfg+yb4rhffVvBdMz7TX0ou+K4Q33CpoOC7Rnz9zSCC7xrxqc/+Yh7Bd5X4Aj/Bd5341Bf14d1HwXdp5v8BqxMtM/obW3QAAAAASUVORK5CYII=" data-i18n-attr="alt" alt="Instituto de Química — Universidade de São Paulo" width="446" height="200">
+    <div class="brand-label"><strong>LEQUIM</strong><span data-i18n>Reagentário · IQ-USP</span></div>
   </div>
   <header class="hero">
-    <div><h1>Catálogo de reagentes</h1><p class="lede">Encontre o que você precisa no laboratório. Consulte a localização, os detalhes e o código de cada reagente.</p></div>
+    <div><h1 data-i18n>Catálogo de reagentes</h1><p data-i18n class="lede">Encontre o que você precisa no laboratório. Consulte a localização, os detalhes e o código de cada reagente.</p></div>
     <div class="hero-actions">
-      <button class="btn primary" id="openChecklist" type="button" disabled>Lista de conferência</button>
-      <button class="btn" id="refresh" type="button"><span aria-hidden="true">↻</span> Atualizar dados</button>
+      <div class="language-switch" role="group" aria-label="Idioma do site" data-i18n-attr="aria-label">
+        <button class="btn" type="button" data-language="pt-BR" lang="pt-BR" aria-label="Português" aria-pressed="true">PT</button>
+        <button class="btn" type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <button data-i18n class="btn primary" id="openChecklist" type="button" disabled>Lista de conferência</button>
+      <button class="btn" id="refresh" type="button"><span aria-hidden="true">↻</span> <span id="refreshText">Atualizar dados</span></button>
     </div>
   </header>
   <div class="notice" id="notice" role="status" hidden></div>
-  <section class="filters" aria-label="Buscar e filtrar reagentes">
+  <section class="filters" data-i18n-attr="aria-label" aria-label="Buscar e filtrar reagentes">
     <div class="filter-grid">
-      <div class="search-field"><label for="q">Buscar reagente</label><input type="search" id="q" placeholder="Nome, CAS, fórmula ou Reagent ID" autocomplete="off" spellcheck="false"></div>
-      <div><label for="loc">Localização</label><select id="loc"><option value="">Todas</option></select></div>
-      <div><label for="cat">Categoria</label><select id="cat"><option value="">Todas</option></select></div>
+      <div class="search-field"><label data-i18n for="q">Buscar reagente</label><input type="search" id="q" data-i18n-attr="placeholder" placeholder="Nome, CAS, fórmula ou Reagent ID" autocomplete="off" spellcheck="false"></div>
+      <div><label data-i18n for="loc">Localização</label><select id="loc"><option value="">Todas</option></select></div>
+      <div><label data-i18n for="cat">Categoria</label><select id="cat"><option value="">Todas</option></select></div>
     </div>
-    <div class="filter-bottom"><div class="sort"><label for="sort">Ordenar por</label><select id="sort"><option value="name-asc">Nome: A → Z</option><option value="name-desc">Nome: Z → A</option><option value="location">Localização</option><option value="id">Reagent ID</option></select></div><button class="clear" id="clear" type="button">Limpar filtros</button></div>
+    <div class="filter-bottom"><div class="sort"><label data-i18n for="sort">Ordenar por</label><select id="sort"><option data-i18n value="name-asc">Nome: A → Z</option><option data-i18n value="name-desc">Nome: Z → A</option><option data-i18n value="location">Localização</option><option value="id">Reagent ID</option></select></div><button data-i18n class="clear" id="clear" type="button">Limpar filtros</button></div>
   </section>
   <div class="sync loading" id="sync"><span class="sync-dot" aria-hidden="true"></span><span id="syncText">Consultando a planilha…</span></div>
   <section id="results" aria-labelledby="resultsTitle" aria-busy="true">
-    <div class="results-heading"><h2 id="resultsTitle">Reagentes do laboratório</h2><p class="count" id="count" role="status" aria-live="polite"></p></div>
-    <div class="tablewrap"><table><caption>Catálogo de reagentes e suas localizações</caption><thead><tr><th scope="col">Reagente / ID</th><th scope="col">Localização</th><th scope="col">Categoria</th><th scope="col">CAS</th><th scope="col">Quantidade</th><th scope="col"><span class="sr-only">Detalhes</span></th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty"><strong id="emptyTitle">Carregando o catálogo…</strong><p id="emptyText">Os dados são consultados na planilha do laboratório.</p></div></div>
-    <nav class="pagination" id="pagination" aria-label="Páginas do catálogo" hidden><span id="pageInfo"></span><div class="page-buttons"><button class="btn" id="prev" type="button">← Anterior</button><button class="btn" id="next" type="button">Próxima →</button></div></nav>
+    <div class="results-heading"><h2 data-i18n id="resultsTitle">Reagentes do laboratório</h2><p class="count" id="count" role="status" aria-live="polite"></p></div>
+    <div class="tablewrap"><table><caption data-i18n>Catálogo de reagentes e suas localizações</caption><thead><tr><th data-i18n scope="col">Reagente / ID</th><th data-i18n scope="col">Localização</th><th data-i18n scope="col">Categoria</th><th scope="col">CAS</th><th data-i18n scope="col">Quantidade</th><th scope="col"><span data-i18n class="sr-only">Detalhes</span></th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty"><strong id="emptyTitle">Carregando o catálogo…</strong><p id="emptyText">Os dados são consultados na planilha do laboratório.</p></div></div>
+    <nav class="pagination" id="pagination" data-i18n-attr="aria-label" aria-label="Páginas do catálogo" hidden><span id="pageInfo"></span><div class="page-buttons"><button data-i18n class="btn" id="prev" type="button">← Anterior</button><button data-i18n class="btn" id="next" type="button">Próxima →</button></div></nav>
   </section>
-  <footer><p>Dados mantidos pela equipe na planilha do laboratório. A consulta é renovada ao abrir o site e a cada 5 minutos enquanto ele estiver visível. Estruturas moleculares: PubChem.</p><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSfzpr8BAA8kJb2YS8P79KCAibz63plcLW_Hr_IpPsw3k_2kipac2qxbzGl8SNQOqefr6go8wOFF4jY/pubhtml?gid=889952977&single=true" target="_blank" rel="noopener noreferrer">Ver planilha publicada ↗</a></footer>
+  <footer><p data-i18n>Dados mantidos pela equipe na planilha do laboratório. A consulta é renovada ao abrir o site e a cada 5 minutos enquanto ele estiver visível. Estruturas moleculares: PubChem.</p><a data-i18n href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSfzpr8BAA8kJb2YS8P79KCAibz63plcLW_Hr_IpPsw3k_2kipac2qxbzGl8SNQOqefr6go8wOFF4jY/pubhtml?gid=889952977&single=true" target="_blank" rel="noopener noreferrer">Ver planilha publicada ↗</a></footer>
   <noscript><p>Ative o JavaScript para consultar o catálogo, ou acesse a planilha pelo link acima.</p></noscript>
 </main>
-<dialog id="detail" aria-labelledby="detailName"><div class="panel-top"><p>DETALHES DO REAGENTE</p><button class="btn close" id="closeDetail" type="button" aria-label="Fechar detalhes">×</button></div><div class="panel-body" id="detailBody"></div><div class="toast" id="toast" role="status" aria-live="polite" hidden></div></dialog>
+<dialog id="detail" aria-labelledby="detailName"><div class="panel-top"><p data-i18n>DETALHES DO REAGENTE</p><button class="btn close" id="closeDetail" type="button" data-i18n-attr="aria-label" aria-label="Fechar detalhes">×</button></div><div class="panel-body" id="detailBody"></div><div class="toast" id="toast" role="status" aria-live="polite" hidden></div></dialog>
 <dialog id="checklist" aria-labelledby="checklistTitle">
-  <div class="panel-top"><h2 id="checklistTitle">Lista de conferência</h2><form method="dialog"><button class="btn close" type="submit" aria-label="Fechar lista de conferência">×</button></form></div>
+  <div class="panel-top"><h2 data-i18n id="checklistTitle">Lista de conferência</h2><form method="dialog"><button class="btn close" type="submit" data-i18n-attr="aria-label" aria-label="Fechar lista de conferência">×</button></form></div>
   <div class="panel-body">
-    <label for="checklistLocation">Local para conferência</label>
+    <label data-i18n for="checklistLocation">Local para conferência</label>
     <select id="checklistLocation" aria-describedby="checklistCount"></select>
     <p id="checklistCount" class="help" role="status"></p>
-    <button class="btn primary" id="printChecklistButton" type="button" disabled>Imprimir lista</button>
+    <button data-i18n class="btn primary" id="printChecklistButton" type="button" disabled>Imprimir lista</button>
   </div>
 </dialog>
 <section id="printLabel" aria-hidden="true"></section>
@@ -142,13 +149,146 @@ const ALIASES = {
 };
 const SOURCE_LABELS = {A:'Armário A',B:'Armário B',C:'Armário C',D:'Armário D',Geladeira:'Geladeira',EFDess:'Dessecador (EFDess)','Padrões':'Padrões'};
 const $ = id => document.getElementById(id);
+const EN = {
+  "LEQUIM · Catálogo de reagentes": "LEQUIM · Reagent catalog",
+  "Ir para os reagentes": "Skip to reagents",
+  "Reagentário · IQ-USP": "Reagent inventory · IQ-USP",
+  "Catálogo de reagentes": "Reagent catalog",
+  "Encontre o que você precisa no laboratório. Consulte a localização, os detalhes e o código de cada reagente.": "Find what you need in the lab. Look up reagent locations, details and barcodes.",
+  "Lista de conferência": "Inventory checklist",
+  "Atualizar dados": "Refresh data",
+  "Buscar reagente": "Find a reagent",
+  "Localização": "Location",
+  "Categoria": "Category",
+  "Ordenar por": "Sort by",
+  "Nome: A → Z": "Name: A → Z",
+  "Nome: Z → A": "Name: Z → A",
+  "Limpar filtros": "Clear filters",
+  "Reagentes do laboratório": "Laboratory reagents",
+  "Catálogo de reagentes e suas localizações": "Reagent catalog and storage locations",
+  "Reagente / ID": "Reagent / ID",
+  "Quantidade": "Quantity",
+  "Detalhes": "Details",
+  "← Anterior": "← Previous",
+  "Próxima →": "Next →",
+  "Dados mantidos pela equipe na planilha do laboratório. A consulta é renovada ao abrir o site e a cada 5 minutos enquanto ele estiver visível. Estruturas moleculares: PubChem.": "The lab team maintains the data in its spreadsheet. The site refreshes the data when opened and every 5 minutes while visible. Molecular structures: PubChem.",
+  "Ver planilha publicada ↗": "View published spreadsheet ↗",
+  "DETALHES DO REAGENTE": "REAGENT DETAILS",
+  "Local para conferência": "Location to check",
+  "Imprimir lista": "Print checklist",
+  "Consulte os reagentes do LEQUIM, Instituto de Química da USP. Busque por nome, CAS, fórmula ou Reagent ID.": "Browse the LEQUIM reagent inventory at the University of São Paulo Institute of Chemistry. Search by name, CAS number, formula or reagent ID.",
+  "Instituto de Química — Universidade de São Paulo": "Institute of Chemistry — University of São Paulo",
+  "Buscar e filtrar reagentes": "Search and filter reagents",
+  "Nome, CAS, fórmula ou Reagent ID": "Name, CAS number, formula or reagent ID",
+  "Páginas do catálogo": "Catalog pages",
+  "Fechar detalhes": "Close details",
+  "Fechar lista de conferência": "Close checklist",
+  "Idioma do site": "Site language",
+  "Armário A": "Cabinet A",
+  "Armário B": "Cabinet B",
+  "Armário C": "Cabinet C",
+  "Armário D": "Cabinet D",
+  "Geladeira": "Refrigerator",
+  "Dessecador (EFDess)": "Desiccator (EFDess)",
+  "Padrões": "Standards",
+  "Não informado": "Not provided",
+  "Todas": "All",
+  "Selecione um local": "Select a location",
+  "registro": "record",
+  "registros": "records",
+  "do local. A lista inclui todas as páginas do catálogo para esse local.": "at this location. The checklist includes records from all catalog pages for this location.",
+  "Selecione um local para ver quantos registros serão impressos.": "Select a location to see how many records will be printed.",
+  "Dados consultados em": "Data retrieved on",
+  "Responsável": "Checked by",
+  "Data da conferência": "Date checked",
+  "Reagente": "Reagent",
+  "Posição": "Position",
+  "Qtd. cadastrada": "Recorded quantity",
+  "Conferência / observações": "Check / notes",
+  "O leitor da planilha não carregou. Recarregue a página.": "The spreadsheet reader failed to load. Reload the page.",
+  "A planilha retornou dados em um formato inesperado.": "The spreadsheet returned data in an unexpected format.",
+  "A coluna de nome do reagente não foi encontrada na planilha.": "The reagent name column was not found in the spreadsheet.",
+  "Não foi possível acessar a planilha publicada.": "The published spreadsheet could not be accessed.",
+  "Atualizando…": "Refreshing…",
+  "Consultando a planilha…": "Loading data from the spreadsheet…",
+  "Consulta realizada às": "Data retrieved at",
+  "Atualização automática a cada 5 min": "Refreshes automatically every 5 min",
+  "A consulta demorou mais que o esperado.": "The request took longer than expected.",
+  "Mantivemos os dados da última consulta nesta página.": "This page shows the data from the last successful refresh.",
+  "Verifique sua conexão e tente novamente em “Atualizar dados”.": "Check your connection and try “Refresh data” again.",
+  "Falha ao atualizar · Última consulta às": "Refresh failed · Last successful refresh at",
+  "Não foi possível consultar a planilha": "Could not load the spreadsheet",
+  "Catálogo indisponível no momento": "Catalog currently unavailable",
+  "Use “Atualizar dados” para tentar novamente ou consulte a planilha publicada.": "Select “Refresh data” to try again or open the published spreadsheet.",
+  "Não foi possível atualizar o catálogo.": "Could not refresh the catalog.",
+  "Carregando o catálogo…": "Loading the catalog…",
+  "Os dados são consultados na planilha do laboratório.": "Data is retrieved from the lab spreadsheet.",
+  "Ver detalhes de": "View details for",
+  "Abrir detalhes de": "Open details for",
+  "ID não cadastrado": "No ID on record",
+  "de": "of",
+  "reagentes": "reagents",
+  "Página": "Page",
+  "Nenhum reagente encontrado": "No reagents found",
+  "A planilha está sem reagentes": "The spreadsheet has no reagents",
+  "Experimente outro termo ou limpe os filtros.": "Try another search term or clear the filters.",
+  "Os itens aparecerão quando forem cadastrados na aba publicada.": "Items will appear when added to the published sheet.",
+  "Copiar CAS": "Copy CAS",
+  "Ver FISPQ / SDS ↗": "View safety data sheet ↗",
+  "Buscar FISPQ / SDS ↗": "Search for the safety data sheet ↗",
+  "Localização não informada": "Location not provided",
+  "Copiar ID": "Copy ID",
+  "Código de barras do Reagent ID": "Barcode for reagent ID",
+  "Baixar código SVG": "Download barcode SVG",
+  "Imprimir etiqueta": "Print label",
+  "Código de barras correspondente ao ID cadastrado na planilha.": "Barcode for the ID recorded in the spreadsheet.",
+  "Este reagente ainda não tem Reagent ID na planilha. O código de barras aparecerá quando ele for cadastrado.": "This reagent has no ID in the spreadsheet. A barcode will become available when an ID is added.",
+  "Número CAS": "CAS number",
+  "Quantidade cadastrada": "Recorded quantity",
+  "Fórmula molecular": "Molecular formula",
+  "Massa molar": "Molar mass",
+  "Subcategoria / grupo funcional": "Subcategory / functional group",
+  "Fabricante": "Manufacturer",
+  "Posição física": "Storage position",
+  "Confira a ficha do fabricante correspondente ao produto.": "Check the manufacturer's safety data sheet for this product.",
+  "Estrutura molecular consultada no PubChem para CAS": "Molecular structure from PubChem for CAS",
+  "Estrutura molecular · PubChem": "Molecular structure · PubChem",
+  "O gerador de código de barras não carregou. Recarregue a página para tentar novamente.": "The barcode generator failed to load. Reload the page to try again.",
+  "Não foi possível gerar Code 128 para este ID. Confira os caracteres cadastrados na planilha.": "Could not generate a Code 128 barcode for this ID. Check the characters in the spreadsheet.",
+  "Estrutura não encontrada no PubChem para este CAS.": "PubChem returned no structure for this CAS number.",
+  "copiado.": "copied.",
+  "Não foi possível copiar. Selecione o texto para copiá-lo manualmente.": "Could not copy. Select the text to copy it manually."
+};
+let locale = 'pt-BR';
+const t = text => locale==='en' && Object.hasOwn(EN,text) ? EN[text] : text;
+const number = value => value.toLocaleString(locale);
+const recordCount = count => `${number(count)} ${t(count===1?'registro':'registros')}`;
+const staticLabels = [...document.querySelectorAll('[data-i18n],[data-i18n-attr]')].map(element=>{
+  const attr=element.dataset.i18nAttr;
+  return {element,attr,text:attr?element.getAttribute(attr):element.textContent};
+});
+
+function setLanguage(value){
+  locale=value==='en'?'en':'pt-BR';
+  document.documentElement.lang=locale;
+  for(const {element,attr,text} of staticLabels){
+    if(attr) element.setAttribute(attr,t(text));
+    else element.textContent=t(text);
+  }
+  for(const button of document.querySelectorAll('[data-language]')){
+    button.setAttribute('aria-pressed',String(button.dataset.language===locale));
+  }
+  rebuildSelects();
+  render(false);
+  updateSync();
+}
 const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const normKey = value => norm(value).replace(/[^a-z0-9]/g,'');
-const sourceLabel = value => SOURCE_LABELS[value] || value;
-const compare = (a,b) => String(a).localeCompare(String(b),'pt-BR',{sensitivity:'base',numeric:true});
+const sourceLabel = value => Object.hasOwn(SOURCE_LABELS,value) ? t(SOURCE_LABELS[value]) : value;
+const compare = (a,b) => String(a).localeCompare(String(b),locale,{sensitivity:'base',numeric:true});
 const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const display = value => value ? esc(value) : '<span class="missing">Não informado</span>';
-let data = [], filtered = [], page = 1, loaded = false, loading = false, lastRead = null, activeRecord = null, toastTimer, barcodeUrl;
+const display = value => value ? esc(value) : `<span class="missing">${t("Não informado")}</span>`;
+let data = [], filtered = [], page = 1, loaded = false, loading = false, lastRead = null, activeRecord = null, toastTimer, barcodeUrl, syncError = '';
 
 function parseCatalog(csv){
   if(!window.Papa) throw new Error('O leitor da planilha não carregou. Recarregue a página.');
@@ -161,13 +301,13 @@ function parseCatalog(csv){
   return parsed.data.filter(row=>String(row[columns.name] || '').trim()).map((row,index)=>{
     const record = {index};
     for(const [key,column] of Object.entries(columns)) record[key] = column ? String(row[column] ?? '').trim() : '';
-    record.search = norm([record.name,record.id,record.cas,record.formula,record.category,record.category2,record.manufacturer,sourceLabel(record.source),record.position].join(' '));
+    record.search = norm([record.name,record.id,record.cas,record.formula,record.category,record.category2,record.manufacturer,SOURCE_LABELS[record.source],record.source,record.position].join(' '));
     return record;
   });
 }
 
 function rebuildSelects(){
-  for(const [select,key,label,formatter] of [[$('loc'),'source','Todas',sourceLabel],[$('cat'),'category','Todas',v=>v],[$('checklistLocation'),'source','Selecione um local',sourceLabel]]){
+  for(const [select,key,label,formatter] of [[$('loc'),'source',t('Todas'),sourceLabel],[$('cat'),'category',t('Todas'),v=>v],[$('checklistLocation'),'source',t('Selecione um local'),sourceLabel]]){
     const previous = select.value;
     select.replaceChildren(new Option(label,''));
     [...new Set(data.map(r=>r[key]).filter(Boolean))].sort((a,b)=>compare(formatter(a),formatter(b))).forEach(value=>select.add(new Option(formatter(value),value)));
@@ -185,8 +325,8 @@ function checklistRecords(){
 function updateChecklist(){
   const count=checklistRecords().length;
   $('checklistCount').textContent=count
-    ? `${count.toLocaleString('pt-BR')} ${count===1?'registro':'registros'} do local. A lista inclui todas as páginas do catálogo para esse local.`
-    : 'Selecione um local para ver quantos registros serão impressos.';
+    ? `${recordCount(count)} ${t("do local. A lista inclui todas as páginas do catálogo para esse local.")}`
+    : t("Selecione um local para ver quantos registros serão impressos.");
   $('printChecklistButton').disabled=count===0;
 }
 
@@ -195,82 +335,97 @@ function printLocationChecklist(){
   if(!records.length) return;
   records.sort((a,b)=>compare(a.name,b.name)||compare(a.position,b.position)||compare(a.id,b.id));
   const location=sourceLabel($('checklistLocation').value);
-  const consultedAt=lastRead.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+  const consultedAt=lastRead.toLocaleString(locale,{dateStyle:'short',timeStyle:'short'});
   const rows=records.map(record=>`<tr>
     <td>${esc(record.name)}</td><td>${display(record.id)}</td><td>${display(record.position)}</td>
     <td>${display(record.quantity)}</td><td></td>
   </tr>`).join('');
   $('printChecklist').innerHTML=`<p><strong>LEQUIM · IQ-USP</strong></p>
-    <h2>Lista de conferência — ${esc(location)}</h2>
-    <p>${records.length.toLocaleString('pt-BR')} ${records.length===1?'registro':'registros'} · Dados consultados em ${esc(consultedAt)}</p>
-    <p>Responsável: ______________________________ &nbsp; Data da conferência: ____/____/________</p>
+    <h2>${t("Lista de conferência")} — ${esc(location)}</h2>
+    <p>${recordCount(records.length)} · ${t("Dados consultados em")} ${esc(consultedAt)}</p>
+    <p>${t("Responsável")}: ______________________________ &nbsp; ${t("Data da conferência")}: ____/____/________</p>
     <table>
-      <thead><tr><th scope="col">Reagente</th><th scope="col">Reagent ID</th><th scope="col">Posição</th><th scope="col">Qtd. cadastrada</th><th scope="col">Conferência / observações</th></tr></thead>
+      <thead><tr><th scope="col">${t("Reagente")}</th><th scope="col">Reagent ID</th><th scope="col">${t("Posição")}</th><th scope="col">${t("Qtd. cadastrada")}</th><th scope="col">${t("Conferência / observações")}</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>`;
   document.body.dataset.print='checklist';
   window.print();
 }
 
-function setSync(text,state=''){
-  $('syncText').textContent=text; $('sync').className='sync '+state;
+function updateSync(){
+  const time=lastRead?.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'});
+  const state=loading?'loading':syncError?'error':'';
+  $('sync').className='sync '+state;
+  $('syncText').textContent=loading || (!loaded&&!syncError) ? t('Consultando a planilha…')
+    : syncError ? (loaded ? t('Falha ao atualizar · Última consulta às')+' '+time : t('Não foi possível consultar a planilha'))
+    : t('Consulta realizada às')+' '+time+' · '+t('Atualização automática a cada 5 min');
+  $('refreshText').textContent=t(loading?'Atualizando…':'Atualizar dados');
+  $('notice').hidden=!syncError;
+  if(syncError) $('notice').textContent=t(syncError)+' '+t(loaded
+    ? 'Mantivemos os dados da última consulta nesta página.'
+    : 'Verifique sua conexão e tente novamente em “Atualizar dados”.');
+  if(!loaded){
+    $('emptyTitle').textContent=t(syncError?'Catálogo indisponível no momento':'Carregando o catálogo…');
+    $('emptyText').textContent=t(syncError
+      ? 'Use “Atualizar dados” para tentar novamente ou consulte a planilha publicada.'
+      : 'Os dados são consultados na planilha do laboratório.');
+  }
 }
 async function loadCatalog(){
   if(loading) return;
-  loading=true; $('refresh').disabled=true; $('refresh').innerHTML='<span aria-hidden="true">↻</span> Atualizando…';
-  $('results').setAttribute('aria-busy','true'); setSync('Consultando a planilha…','loading');
+  loading=true; $('refresh').disabled=true;
+  $('results').setAttribute('aria-busy','true'); updateSync();
   const controller=new AbortController(); const timeout=setTimeout(()=>controller.abort(),20000);
   try{
     const response=await fetch(CSV_URL,{cache:'no-store',signal:controller.signal});
     if(!response.ok) throw new Error('Não foi possível acessar a planilha publicada.');
     const incoming=parseCatalog(await response.text());
-    data=incoming; loaded=true; lastRead=new Date(); rebuildSelects(); render(false); $('notice').hidden=true;
-    setSync('Consulta realizada às '+lastRead.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · Atualização automática a cada 5 min');
+    data=incoming; loaded=true; lastRead=new Date(); syncError='';
+    rebuildSelects(); render(false);
   }catch(error){
-    const message=error.name==='AbortError'?'A consulta demorou mais que o esperado.':error.message;
-    $('notice').textContent=message+' '+(loaded?'Mantivemos os dados da última consulta nesta página.':'Verifique sua conexão e tente novamente em “Atualizar dados”.'); $('notice').hidden=false;
-    setSync(loaded?'Falha ao atualizar · Última consulta às '+lastRead.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Não foi possível consultar a planilha','error');
-    if(!loaded){$('emptyTitle').textContent='Catálogo indisponível no momento';$('emptyText').textContent='Use “Atualizar dados” para tentar novamente ou consulte a planilha publicada.';}
+    syncError=error.name==='AbortError'?'A consulta demorou mais que o esperado.'
+      : Object.hasOwn(EN,error.message)?error.message:'Não foi possível atualizar o catálogo.';
   }finally{
-    clearTimeout(timeout); loading=false; $('refresh').disabled=false; $('refresh').innerHTML='<span aria-hidden="true">↻</span> Atualizar dados'; $('results').setAttribute('aria-busy','false');
+    clearTimeout(timeout); loading=false; $('refresh').disabled=false; $('results').setAttribute('aria-busy','false');
+    updateSync();
   }
 }
 
 function render(resetPage=true){
   if(resetPage) page=1;
   const words=norm($('q').value.trim()).split(/\s+/).filter(Boolean);
-  filtered=data.filter(r=>words.every(word=>r.search.includes(word))&&(!$('loc').value||r.source===$('loc').value)&&(!$('cat').value||r.category===$('cat').value));
+  filtered=data.filter(r=>words.every(word=>r.search.includes(word)||norm(sourceLabel(r.source)).includes(word))&&(!$('loc').value||r.source===$('loc').value)&&(!$('cat').value||r.category===$('cat').value));
   const order=$('sort').value;
   filtered.sort((a,b)=>order==='name-desc'?compare(b.name,a.name):order==='location'?compare(sourceLabel(a.source),sourceLabel(b.source))||compare(a.name,b.name):order==='id'?(a.id&&b.id?compare(a.id,b.id):a.id?-1:b.id?1:0)||compare(a.name,b.name):compare(a.name,b.name));
   const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE)); page=Math.min(page,pages);
   const start=(page-1)*PAGE_SIZE, visible=filtered.slice(start,start+PAGE_SIZE);
-  $('rows').innerHTML=visible.map(r=>`<tr data-index="${r.index}"><td class="name-cell"><button class="name-button" type="button" data-open="${r.index}" aria-label="Ver detalhes de ${esc(r.name)}">${esc(r.name)}</button><span class="reagent-id">${r.id?esc(r.id):'ID não cadastrado'}</span></td><td data-label="Localização">${r.source?`<span class="location">${esc(sourceLabel(r.source))}</span>`:display('')}</td><td class="category-cell" data-label="Categoria">${display(r.category)}</td><td class="mono" data-label="CAS">${display(r.cas)}</td><td data-label="Quantidade">${display(r.quantity)}</td><td class="action-cell"><button class="detail-button" type="button" data-open="${r.index}" aria-label="Abrir detalhes de ${esc(r.name)}">↗</button></td></tr>`).join('');
-  $('count').textContent=loaded?`${filtered.length.toLocaleString('pt-BR')} de ${data.length.toLocaleString('pt-BR')} reagentes`:'';
+  $('rows').innerHTML=visible.map(r=>`<tr data-index="${r.index}"><td class="name-cell"><button class="name-button" type="button" data-open="${r.index}" aria-label="${t("Ver detalhes de")} ${esc(r.name)}">${esc(r.name)}</button><span class="reagent-id">${r.id?esc(r.id):t("ID não cadastrado")}</span></td><td data-label="${t("Localização")}">${r.source?`<span class="location">${esc(sourceLabel(r.source))}</span>`:display('')}</td><td class="category-cell" data-label="${t("Categoria")}">${display(r.category)}</td><td class="mono" data-label="CAS">${display(r.cas)}</td><td data-label="${t("Quantidade")}">${display(r.quantity)}</td><td class="action-cell"><button class="detail-button" type="button" data-open="${r.index}" aria-label="${t("Abrir detalhes de")} ${esc(r.name)}">↗</button></td></tr>`).join('');
+  $('count').textContent=loaded?`${number(filtered.length)} ${t("de")} ${number(data.length)} ${t("reagentes")}`:'';
   $('empty').hidden=visible.length>0; $('pagination').hidden=visible.length===0;
-  if(loaded){$('emptyTitle').textContent=data.length?'Nenhum reagente encontrado':'A planilha está sem reagentes';$('emptyText').textContent=data.length?'Experimente outro termo ou limpe os filtros.':'Os itens aparecerão quando forem cadastrados na aba publicada.';}
-  $('pageInfo').textContent=`${start+1}–${start+visible.length} de ${filtered.length.toLocaleString('pt-BR')} · Página ${page} de ${pages}`;
+  if(loaded){$('emptyTitle').textContent=data.length?t("Nenhum reagente encontrado"):t("A planilha está sem reagentes");$('emptyText').textContent=data.length?t("Experimente outro termo ou limpe os filtros."):t("Os itens aparecerão quando forem cadastrados na aba publicada.");}
+  $('pageInfo').textContent=`${number(start+1)}–${number(start+visible.length)} ${t("de")} ${number(filtered.length)} · ${t("Página")} ${number(page)} ${t("de")} ${number(pages)}`;
   $('prev').disabled=page===1; $('next').disabled=page===pages;
   $('clear').disabled=!$('q').value&&!$('loc').value&&!$('cat').value&&order==='name-asc';
 }
 
 function field(label,value,{mono=false,wide=false,copy=false}={}){
-  return `<div class="field${wide?' wide':''}"><dt>${esc(label)}</dt><dd${mono?' class="mono"':''}>${display(value)}${copy&&value?'<br><button class="copy" type="button" data-action="copy-cas">Copiar CAS</button>':''}</dd></div>`;
+  return `<div class="field${wide?' wide':''}"><dt>${esc(label)}</dt><dd${mono?' class="mono"':''}>${display(value)}${copy&&value?`<br><button class="copy" type="button" data-action="copy-cas">${t("Copiar CAS")}</button>`:''}</dd></div>`;
 }
 function safeLink(value){try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}}
 function validCAS(value){return /^\d{2,7}-\d{2}-\d$/.test(value);}
 function sdsLink(r){
   const direct=safeLink(r.sds);
-  if(direct) return `<a class="btn primary" href="${esc(direct)}" target="_blank" rel="noopener noreferrer">Ver FISPQ / SDS ↗</a>`;
-  return `<a class="btn" href="https://www.google.com/search?q=${encodeURIComponent(r.name+' '+r.cas+' FISPQ SDS')}" target="_blank" rel="noopener noreferrer">Buscar FISPQ / SDS ↗</a>`;
+  if(direct) return `<a class="btn primary" href="${esc(direct)}" target="_blank" rel="noopener noreferrer">${t("Ver FISPQ / SDS ↗")}</a>`;
+  return `<a class="btn" href="https://www.google.com/search?q=${encodeURIComponent(r.name+' '+r.cas+(locale==='en'?' SDS':' FISPQ SDS'))}" target="_blank" rel="noopener noreferrer">${t("Buscar FISPQ / SDS ↗")}</a>`;
 }
 function openDetail(record){
   if(barcodeUrl){URL.revokeObjectURL(barcodeUrl);barcodeUrl=null;}
   activeRecord=record;
-  $('detailBody').innerHTML=`<h2 class="detail-name" id="detailName">${esc(record.name)}</h2><p class="detail-location">${record.source?`<span class="location">${esc(sourceLabel(record.source))}</span>`:'<span class="missing">Localização não informada</span>'}</p>
-    <section class="barcode-box" aria-labelledby="barcodeTitle"><h3 id="barcodeTitle">Reagent ID</h3>${record.id?`<div class="id-line"><p class="id-value">${esc(record.id)}</p><button class="btn small-btn" type="button" data-action="copy-id">Copiar ID</button></div><div class="barcode-frame" id="barcodeFrame"><svg id="barcode" role="img" aria-label="Código de barras do Reagent ID ${esc(record.id)}"></svg></div><div class="barcode-actions" id="barcodeActions"><a class="btn small-btn" id="downloadBarcode" download>Baixar código SVG</a><button class="btn small-btn" type="button" data-action="print">Imprimir etiqueta</button></div><p class="help" id="barcodeHelp">Código de barras correspondente ao ID cadastrado na planilha.</p>`:'<p class="help">Este reagente ainda não tem Reagent ID na planilha. O código de barras aparecerá quando ele for cadastrado.</p>'}</section>
-    <dl class="fields">${field('Número CAS',record.cas,{mono:true,copy:true})}${field('Quantidade cadastrada',record.quantity)}${field('Fórmula molecular',record.formula,{mono:true})}${field('Massa molar',record.mass?record.mass+' g/mol':'')}${field('Categoria',record.category,{wide:true})}${field('Subcategoria / grupo funcional',record.category2,{wide:true})}${field('Fabricante',record.manufacturer,{wide:true})}${field('Posição física',record.position,{wide:true})}</dl>
-    ${sdsLink(record)}<p class="help">Confira a ficha do fabricante correspondente ao produto.</p>
-    ${validCAS(record.cas)?`<figure class="molecule"><img src="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(record.cas)}/PNG?image_size=300x300" alt="Estrutura molecular consultada no PubChem para CAS ${esc(record.cas)}" id="moleculeImage"><figcaption id="moleculeCaption">Estrutura molecular · PubChem</figcaption></figure>`:''}`;
+  $('detailBody').innerHTML=`<h2 class="detail-name" id="detailName">${esc(record.name)}</h2><p class="detail-location">${record.source?`<span class="location">${esc(sourceLabel(record.source))}</span>`:`<span class="missing">${t("Localização não informada")}</span>`}</p>
+    <section class="barcode-box" aria-labelledby="barcodeTitle"><h3 id="barcodeTitle">Reagent ID</h3>${record.id?`<div class="id-line"><p class="id-value">${esc(record.id)}</p><button class="btn small-btn" type="button" data-action="copy-id">${t("Copiar ID")}</button></div><div class="barcode-frame" id="barcodeFrame"><svg id="barcode" role="img" aria-label="${t("Código de barras do Reagent ID")} ${esc(record.id)}"></svg></div><div class="barcode-actions" id="barcodeActions"><a class="btn small-btn" id="downloadBarcode" download>${t("Baixar código SVG")}</a><button class="btn small-btn" type="button" data-action="print">${t("Imprimir etiqueta")}</button></div><p class="help" id="barcodeHelp">${t("Código de barras correspondente ao ID cadastrado na planilha.")}</p>`:`<p class="help">${t("Este reagente ainda não tem Reagent ID na planilha. O código de barras aparecerá quando ele for cadastrado.")}</p>`}</section>
+    <dl class="fields">${field(t("Número CAS"),record.cas,{mono:true,copy:true})}${field(t("Quantidade cadastrada"),record.quantity)}${field(t("Fórmula molecular"),record.formula,{mono:true})}${field(t("Massa molar"),record.mass?record.mass+' g/mol':'')}${field(t("Categoria"),record.category,{wide:true})}${field(t("Subcategoria / grupo funcional"),record.category2,{wide:true})}${field(t("Fabricante"),record.manufacturer,{wide:true})}${field(t("Posição física"),record.position,{wide:true})}</dl>
+    ${sdsLink(record)}<p class="help">${t("Confira a ficha do fabricante correspondente ao produto.")}</p>
+    ${validCAS(record.cas)?`<figure class="molecule"><img src="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(record.cas)}/PNG?image_size=300x300" alt="${t("Estrutura molecular consultada no PubChem para CAS")} ${esc(record.cas)}" id="moleculeImage"><figcaption id="moleculeCaption">${t("Estrutura molecular · PubChem")}</figcaption></figure>`:''}`;
   if(record.id){
     try{
       if(!window.JsBarcode) throw new Error('library');
@@ -281,14 +436,14 @@ function openDetail(record){
       $('downloadBarcode').href=barcodeUrl;$('downloadBarcode').download=record.id.replace(/[^a-z0-9_-]/gi,'_')+'.svg';
     }catch(error){
       $('barcodeFrame').hidden=true;$('barcodeActions').hidden=true;
-      $('barcodeHelp').textContent=error.message==='library'?'O gerador de código de barras não carregou. Recarregue a página para tentar novamente.':'Não foi possível gerar Code 128 para este ID. Confira os caracteres cadastrados na planilha.';
+      $('barcodeHelp').textContent=error.message==='library'?t("O gerador de código de barras não carregou. Recarregue a página para tentar novamente."):t("Não foi possível gerar Code 128 para este ID. Confira os caracteres cadastrados na planilha.");
     }
   }
-  const img=$('moleculeImage');if(img) img.addEventListener('error',()=>{img.hidden=true;$('moleculeCaption').textContent='Estrutura não encontrada no PubChem para este CAS.';},{once:true});
+  const img=$('moleculeImage');if(img) img.addEventListener('error',()=>{img.hidden=true;$('moleculeCaption').textContent=t("Estrutura não encontrada no PubChem para este CAS.");},{once:true});
   if(!$('detail').open) $('detail').showModal(); document.body.classList.add('modal-open');
 }
 function showToast(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3000);}
-async function copyText(value,label){try{await navigator.clipboard.writeText(value);showToast(label+' copiado.');}catch{showToast('Não foi possível copiar. Selecione o texto para copiá-lo manualmente.');}}
+async function copyText(value,label){try{await navigator.clipboard.writeText(value);showToast(label+' '+t("copiado."));}catch{showToast(t("Não foi possível copiar. Selecione o texto para copiá-lo manualmente."));}}
 function barcodeXml(){return new XMLSerializer().serializeToString($('barcode'));}
 function printBarcode(){
   const r=activeRecord;
@@ -319,7 +474,18 @@ for(const [id,direction] of [['prev',-1],['next',1]]) $(id).addEventListener('cl
 $('refresh').addEventListener('click',()=>loadCatalog());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&lastRead&&Date.now()-lastRead.getTime()>=REFRESH_INTERVAL)loadCatalog();});
 setInterval(()=>{if(!document.hidden)loadCatalog();},REFRESH_INTERVAL);
-document.addEventListener('DOMContentLoaded',()=>{render();loadCatalog();});
+for(const button of document.querySelectorAll('[data-language]')){
+  button.addEventListener('click',()=>{
+    setLanguage(button.dataset.language);
+    try{localStorage.setItem('lequim-language',locale);}catch{}
+  });
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  let preferred;
+  try{preferred=localStorage.getItem('lequim-language');}catch{}
+  setLanguage(preferred);
+  loadCatalog();
+});
 </script>
 </body>
 </html>
